@@ -2,72 +2,79 @@
 
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
-  async up (queryInterface, Sequelize) {
-    await queryInterface.createTable('session_player', { 
+  async up(queryInterface, Sequelize) {
+    await queryInterface.createTable('session_players', {
       session_player_id: {
         allowNull: false,
         autoIncrement: true,
         primaryKey: true,
         type: Sequelize.INTEGER
       },
-      player_id:{
+      player_id: {
         type: Sequelize.INTEGER,
         allowNull: false,
-        references: {model: 'users', key: 'user_id'},
+        references: { model: 'users', key: 'user_id' },
         onUpdate: 'CASCADE',
         onDelete: 'RESTRICT'
       },
       session_id: {
         type: Sequelize.INTEGER,
         allowNull: false,
-        references: {model: 'session', key: 'session_id'},
+        references: { model: 'session', key: 'session_id' },
         onUpdate: 'CASCADE',
         onDelete: 'CASCADE'
       },
       nickname: {
-        type: Sequelize.STRING,
-        allowNull: true,
-
+        type: Sequelize.STRING(24),
+        allowNull: false
       },
       score: {
         type: Sequelize.INTEGER,
         allowNull: false,
         defaultValue: 0
       },
-      curren_stage: {
+      session_rank: {
+        type: Sequelize.INTEGER,
+        allowNull: true
+      },
+      current_stage: {
         type: Sequelize.STRING,
         allowNull: true
       },
-      score_penalty: {
+      time_penalty_sec: {
         type: Sequelize.INTEGER,
         allowNull: false,
         defaultValue: 0
       },
-      token_expire: {
+      token_expires_at: {
         type: Sequelize.DATE,
-        allowNull: false
+        allowNull: true
+      },
+      joined_at: {
+        type: Sequelize.DATE,
+        allowNull: false,
+        defaultValue: Sequelize.fn('now')
+      },
+      last_seen_at: {
+        type: Sequelize.DATE,
+        allowNull: true
       }
-
     });
 
     await queryInterface.addConstraint('session_players', {
-      fields: ['player_id', 'session_id'],
       type: 'unique',
-      name: 'uq_one_seat'
-
-
+      name: 'uq_one_seat',
+      fields: ['session_id', 'player_id']
     });
-    await queryInterface.addConstraint('session_player_', {
+
+    await queryInterface.addConstraint('session_players', {
       type: 'unique',
       name: 'uq_player_nickname',
       fields: ['session_id', 'nickname']
-      
-    })
-     
+    });
   },
 
-  async down (queryInterface, Sequelize) {
+  async down(queryInterface, Sequelize) {
     await queryInterface.dropTable('session_players');
-     
   }
 };
