@@ -37,7 +37,7 @@ module.exports = {
 
     await queryInterface.bulkInsert('session_players', [
       {
-        player_id: p1Id,
+        user_id: p1Id,
         session_id: sessionId,
         nickname: 'StarRunner',
         score: 200,
@@ -49,7 +49,7 @@ module.exports = {
         last_seen_at: new Date('2026-10-09T01:12:00Z')
       },
       {
-        player_id: p2Id,
+        user_id: p2Id,
         session_id: sessionId,
         nickname: 'CometDash',
         score: 200,
@@ -61,7 +61,7 @@ module.exports = {
         last_seen_at: new Date('2026-10-09T01:12:00Z')
       },
       {
-        player_id: p3Id,
+        user_id: p3Id,
         session_id: sessionId,
         nickname: 'NovaSpark',
         score: 100,
@@ -73,7 +73,7 @@ module.exports = {
         last_seen_at: new Date('2026-10-09T01:12:00Z')
       },
       {
-        player_id: p4Id,
+        user_id: p4Id,
         session_id: sessionId,
         nickname: 'EarlyExit',
         score: 0,
