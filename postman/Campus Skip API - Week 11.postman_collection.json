@@ -47,6 +47,42 @@
     {
       "key": "qId",
       "value": ""
+    },
+    {
+      "key": "hubKey",
+      "value": "dev-hub-key"
+    },
+    {
+      "key": "matchSetId",
+      "value": ""
+    },
+    {
+      "key": "matchCode",
+      "value": ""
+    },
+    {
+      "key": "beforeGame",
+      "value": ""
+    },
+    {
+      "key": "q1Id",
+      "value": ""
+    },
+    {
+      "key": "q1Choice1",
+      "value": ""
+    },
+    {
+      "key": "q1Choice2",
+      "value": ""
+    },
+    {
+      "key": "q2Id",
+      "value": ""
+    },
+    {
+      "key": "q2Choice1",
+      "value": ""
     }
   ],
   "item": [
@@ -1703,6 +1739,584 @@
               }
             ],
             "url": "{{baseUrl}}/question-sets/{{qbSetId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Play a whole game",
+      "item": [
+        {
+          "name": "1. Host creates full game set (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('matchSetId', pm.response.json().id);",
+                  "pm.collectionVariables.set('beforeGame', new Date(Date.now() - 2000).toISOString());"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Full Match Set\"}"
+            },
+            "url": "{{baseUrl}}/question-sets"
+          }
+        },
+        {
+          "name": "2. Add Question 1 (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"prompt\":\"2 + 2 = ?\",\"choices\":[{\"text\":\"4\",\"is_correct\":true},{\"text\":\"5\",\"is_correct\":false}]}"
+            },
+            "url": "{{baseUrl}}/question-sets/{{matchSetId}}/questions"
+          }
+        },
+        {
+          "name": "3. Add Question 2 (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"prompt\":\"Capital of France?\",\"choices\":[{\"text\":\"Paris\",\"is_correct\":true},{\"text\":\"Rome\",\"is_correct\":false}]}"
+            },
+            "url": "{{baseUrl}}/question-sets/{{matchSetId}}/questions"
+          }
+        },
+        {
+          "name": "4. Host opens game lobby (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('matchCode', pm.response.json().code);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question_set_id\":{{matchSetId}}}"
+            },
+            "url": "{{baseUrl}}/sessions"
+          }
+        },
+        {
+          "name": "5. Player 1 joins match (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{playerToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nickname\":\"AcePlayer\"}"
+            },
+            "url": "{{baseUrl}}/sessions/{{matchCode}}/players"
+          }
+        },
+        {
+          "name": "6. Player 2 joins match (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{player2Token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nickname\":\"BetaPlayer\"}"
+            },
+            "url": "{{baseUrl}}/sessions/{{matchCode}}/players"
+          }
+        },
+        {
+          "name": "7. Host starts match (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"RUNNING\"}"
+            },
+            "url": "{{baseUrl}}/sessions/{{matchCode}}"
+          }
+        },
+        {
+          "name": "8. Read Question 1 (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "const q = pm.response.json().question;",
+                  "pm.collectionVariables.set('q1Id', q.id);",
+                  "pm.collectionVariables.set('q1Choice1', q.choices[0].id);",
+                  "pm.collectionVariables.set('q1Choice2', q.choices[1].id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/sessions/{{matchCode}}/question"
+          }
+        },
+        {
+          "name": "9. Player 1 answers Q1 (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{playerToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question_id\":{{q1Id}},\"choice_id\":{{q1Choice1}}}"
+            },
+            "url": "{{baseUrl}}/sessions/{{matchCode}}/answers"
+          }
+        },
+        {
+          "name": "10. Player 1 answers Q1 twice -> 409",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 409', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{playerToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question_id\":{{q1Id}},\"choice_id\":{{q1Choice1}}}"
+            },
+            "url": "{{baseUrl}}/sessions/{{matchCode}}/answers"
+          }
+        },
+        {
+          "name": "11. Player 2 answers Q1 (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{player2Token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question_id\":{{q1Id}},\"choice_id\":{{q1Choice2}}}"
+            },
+            "url": "{{baseUrl}}/sessions/{{matchCode}}/answers"
+          }
+        },
+        {
+          "name": "12. Host tries to skip to Q3 -> 409",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 409', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"current_position\":3}"
+            },
+            "url": "{{baseUrl}}/sessions/{{matchCode}}"
+          }
+        },
+        {
+          "name": "13. Host advances to Q2 (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"current_position\":2}"
+            },
+            "url": "{{baseUrl}}/sessions/{{matchCode}}"
+          }
+        },
+        {
+          "name": "14. Read Question 2 (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "const q = pm.response.json().question;",
+                  "pm.collectionVariables.set('q2Id', q.id);",
+                  "pm.collectionVariables.set('q2Choice1', q.choices[0].id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/sessions/{{matchCode}}/question"
+          }
+        },
+        {
+          "name": "15. Player 1 answers Q2 (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{playerToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question_id\":{{q2Id}},\"choice_id\":{{q2Choice1}}}"
+            },
+            "url": "{{baseUrl}}/sessions/{{matchCode}}/answers"
+          }
+        },
+        {
+          "name": "16. Player 2 answers Q2 (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{player2Token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question_id\":{{q2Id}},\"choice_id\":{{q2Choice1}}}"
+            },
+            "url": "{{baseUrl}}/sessions/{{matchCode}}/answers"
+          }
+        },
+        {
+          "name": "17. Host closes game (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"CLOSED\"}"
+            },
+            "url": "{{baseUrl}}/sessions/{{matchCode}}"
+          }
+        },
+        {
+          "name": "18. Read leaderboard (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/sessions/{{matchCode}}/leaderboard?limit=10"
+          }
+        },
+        {
+          "name": "19. Verify finished game in /results?since= (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "const games = pm.response.json().results;",
+                  "pm.test('finished game is listed', () => pm.expect(games.some(g => g.session_code === pm.collectionVariables.get('matchCode'))).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Hub-Key",
+                "value": "{{hubKey}}"
+              }
+            ],
+            "url": "{{baseUrl}}/results?since={{beforeGame}}"
           }
         }
       ]

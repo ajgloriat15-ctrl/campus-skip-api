@@ -1,4 +1,4 @@
-const { body, param } = require('express-validator');
+const { body, param, query } = require('express-validator');
 
 const codeParam = param('code')
   .matches(/^[1-9][0-9]{5}$/)
@@ -14,17 +14,27 @@ const createRules = [
     .toInt(),
 ];
 
-const statusRules = [
+const patchRules = [
   codeParam,
   body('status')
-    .exists()
-    .withMessage('status is required')
-    .bail()
+    .optional()
     .isString()
     .withMessage('status must be text')
     .bail()
     .isIn(['waiting', 'playing', 'ended', 'LOBBY', 'RUNNING', 'CLOSED'])
     .withMessage('status must be playing, ended, RUNNING, or CLOSED'),
+  body('current_position')
+    .optional()
+    .isInt({ min: 1 })
+    .withMessage('current_position must be a positive whole number')
+    .toInt(),
+  body().custom((value) => {
+    const sent = Object.keys(value || {});
+    if (!sent.some((k) => ['status', 'current_position'].includes(k))) {
+      throw new Error('send status or current_position');
+    }
+    return true;
+  }),
 ];
 
 const joinRules = [
@@ -41,4 +51,27 @@ const joinRules = [
     .withMessage('nickname must be 2 to 24 characters long'),
 ];
 
-module.exports = { codeParam, createRules, statusRules, joinRules };
+const answerRules = [
+  codeParam,
+  body('question_id')
+    .exists()
+    .withMessage('question_id is required')
+    .bail()
+    .isInt({ min: 1 })
+    .withMessage('question_id must be a positive whole number')
+    .toInt(),
+  body('choice_id')
+    .exists()
+    .withMessage('choice_id is required')
+    .bail()
+    .isInt({ min: 1 })
+    .withMessage('choice_id must be a positive whole number')
+    .toInt(),
+];
+
+const leaderboardRules = [
+  codeParam,
+  query('limit').optional().isInt({ min: 1, max: 50 }).withMessage('limit must be 1 to 50').toInt(),
+];
+
+module.exports = { codeParam, createRules, patchRules, joinRules, answerRules, leaderboardRules };
