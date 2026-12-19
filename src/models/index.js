@@ -43,10 +43,3 @@ module.exports = {
   GameSession,
   SessionPlayer,
 };
-
-//   const Player = require('./player')(sequelize, DataTypes);
-//   User.hasMany(Player, { foreignKey: 'user_id' });
-//   Player.belongsTo(User, { foreignKey: 'user_id' });
-
-module.exports = { sequelize, Sequelize, DataTypes, User };
-
