@@ -105,3 +105,11 @@ All seeded demo accounts use the password **`DemoPass123`**:
 | `PLAYER` | `2099-0003` | `player2.comet@campus.test` |
 | `ADMIN` | `2099-0099` | `admin.system@campus.test` |
 
+## How to run the tests
+
+Run the automated Jest unit and HTTP test suite (automatically builds and seeds `<DB_NAME>_test`):
+
+```bash
+npm test
+npm run test:coverage
+```
