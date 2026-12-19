@@ -6,6 +6,7 @@ const router = Router();
 router.use('/health', require('./health.routes'));
 router.use('/game-info', require('./game-info.routes'));
 router.use('/results', require('./results.routes'));
+router.use(require('./docs.routes'));
 
 // Everything below reads the Bearer token once.
 router.use(currentUser);
@@ -16,4 +17,3 @@ router.use('/question-sets', require('./question-set.routes'));
 router.use('/sessions', require('./session.routes'));
 
 module.exports = router;
-
