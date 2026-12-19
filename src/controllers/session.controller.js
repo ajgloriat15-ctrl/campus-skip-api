@@ -16,6 +16,8 @@ function toJson(session) {
     code: session.join_code,
     question_set_id: session.question_set_id,
     status: session.statu,
+    current_position: session.current_position,
+    question_started_at: session.question_started_at,
     duration_sec: session.duration_sec,
     started_at: session.started_at,
     ended_at: session.ended_at,
@@ -35,9 +37,13 @@ async function get(req, res) {
 }
 
 async function changeStatus(req, res) {
-  const { code, status } = matchedData(req);
-  const normalizedStatus = STATUS_MAP[status] || status;
-  const session = await sessionService.changeStatus(code, normalizedStatus, req.user);
+  const { code, status, current_position } = matchedData(req);
+  const normalizedStatus = status !== undefined ? (STATUS_MAP[status] || status) : undefined;
+  const session = await sessionService.patchSession(
+    code,
+    { status: normalizedStatus, current_position },
+    req.user
+  );
   res.status(200).json(toJson(session));
 }
 
