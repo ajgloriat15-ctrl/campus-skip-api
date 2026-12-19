@@ -4,10 +4,11 @@ module.exports = (sequelize, DataTypes) =>
     {
       question_set_id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
       user_id: { type: DataTypes.INTEGER, allowNull: false },
-      title: { type: DataTypes.STRING(150), allowNull: false },
+      title: { type: DataTypes.STRING(80), allowNull: false },
       description: { type: DataTypes.TEXT, allowNull: true },
-      subject: { type: DataTypes.STRING(60), allowNull: true },
-      grase_level: { type: DataTypes.STRING(60), allowNull: true },
+      subject: { type: DataTypes.STRING, allowNull: false },
+      grase_level: { type: DataTypes.STRING, allowNull: false },
+      picture: { type: DataTypes.STRING(255), allowNull: true },
     },
     {
       tableName: 'question_set',

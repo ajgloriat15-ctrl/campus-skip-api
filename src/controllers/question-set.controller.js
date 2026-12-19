@@ -1,16 +1,25 @@
 const { matchedData } = require('express-validator');
 const questionSetService = require('../services/question-set.service');
+const { toQuestionJson } = require('./question.controller');
 
-function toJson(questionSet) {
-  return {
-    id: questionSet.question_set_id,
-    title: questionSet.title,
-    description: questionSet.description,
-    subject: questionSet.subject,
-    grade_level: questionSet.grase_level,
-    host_id: questionSet.user_id,
-    created_at: questionSet.created_at,
+function toJson(qs) {
+  const obj = {
+    id: qs.question_set_id,
+    owner_id: qs.user_id,
+    title: qs.title,
+    description: qs.description,
+    subject: qs.subject,
+    grade_level: qs.grase_level,
+    picture: qs.picture || null,
+    created_at: qs.created_at,
   };
+  if (qs.questions) {
+    obj.questions = qs.questions
+      .slice()
+      .sort((a, b) => a.question_id - b.question_id)
+      .map((q) => toQuestionJson(q));
+  }
+  return obj;
 }
 
 function mapPayload(data, isCreate = false) {
@@ -26,15 +35,17 @@ function mapPayload(data, isCreate = false) {
   return mapped;
 }
 
-
 async function list(req, res) {
-  const questionSets = await questionSetService.list(req.user);
-  res.status(200).json(questionSets.map(toJson));
+  const query = matchedData(req, { locations: ['query'] });
+  const { rows, meta } = await questionSetService.list(query, req.user);
+  res.status(200).json({ data: rows.map(toJson), meta });
 }
 
 async function get(req, res) {
-  const { id } = matchedData(req);
-  const questionSet = await questionSetService.get(id, req.user);
+  const { id, include } = matchedData(req);
+  const questionSet = await questionSetService.getById(id, req.user, {
+    includeQuestions: include === 'questions',
+  });
   res.status(200).json(toJson(questionSet));
 }
 
@@ -45,9 +56,16 @@ async function create(req, res) {
 }
 
 async function update(req, res) {
+  const data = matchedData(req, { locations: ['body'] });
   const { id } = matchedData(req, { locations: ['params'] });
-  const changes = matchedData(req, { locations: ['body'] });
-  const questionSet = await questionSetService.update(id, mapPayload(changes), req.user);
+  const questionSet = await questionSetService.update(id, mapPayload(data), req.user);
+  res.status(200).json(toJson(questionSet));
+}
+
+async function uploadCover(req, res) {
+  const { id } = matchedData(req, { locations: ['params'] });
+  const pictureUrl = `/uploads/covers/${req.file.filename}`;
+  const questionSet = await questionSetService.updateCover(id, pictureUrl, req.user);
   res.status(200).json(toJson(questionSet));
 }
 
@@ -57,4 +75,4 @@ async function remove(req, res) {
   res.status(204).end();
 }
 
-module.exports = { list, get, create, update, remove };
+module.exports = { list, get, create, update, uploadCover, remove };
