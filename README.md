@@ -76,3 +76,19 @@ Base URL: `http://localhost:3001/api/v1`
 | npm run db:check | Counts the rows in every table |
 | npm run db:reset | Empties the database, rebuilds every table and reloads the seed data |
 | npm run check | Runs the same automatic check that GitHub runs after every push |
+
+
+## Week 11 API Endpoints
+
+| Verb | URL | Who May Call It | Description |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/v1/question-sets` | Host, Admin | Lists the caller's question sets (or all sets for an admin) |
+| `POST` | `/api/v1/question-sets` | Host, Admin | Creates a new question set owned by the caller |
+| `GET` | `/api/v1/question-sets/:id` | Owner Host, Admin | Reads one question set by ID |
+| `PATCH` | `/api/v1/question-sets/:id` | Owner Host, Admin | Updates fields on a question set |
+| `DELETE` | `/api/v1/question-sets/:id` | Owner Host, Admin | Deletes a question set |
+| `POST` | `/api/v1/sessions` | Host, Admin | Starts a new game session and generates a 6-digit join code |
+| `GET` | `/api/v1/sessions/:code` | Anyone | Reads a game session by its 6-digit join code |
+| `PATCH` | `/api/v1/sessions/:code` | Host of that game, Admin | Transitions session status (`waiting` -> `playing` -> `ended`) |
+| `POST` | `/api/v1/sessions/:code/players` | Any signed-in account | Joins a waiting game (`201`) or rejoins an existing seat (`200`) |
+| `GET` | `/api/v1/sessions/:code/players` | Anyone | Lists player nicknames and scores in a session |
