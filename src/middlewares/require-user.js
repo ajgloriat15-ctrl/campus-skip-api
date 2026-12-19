@@ -1,12 +1,11 @@
-// Guards a route.
-//   requireUser()                 any known account
-//   requireUser('HOST', 'ADMIN')  only these roles
 const { unauthorized, forbidden } = require('../errors/app-error');
 
 function requireUser(...roles) {
+  const allowed = roles.map((r) => String(r).toUpperCase());
   return function guard(req, res, next) {
     if (!req.user) throw unauthorized();
-    if (roles.length > 0 && !roles.includes(req.user.role)) {
+    const userRole = String(req.user.role || '').toUpperCase();
+    if (allowed.length > 0 && !allowed.includes(userRole)) {
       throw forbidden(`Only these roles may do this: ${roles.join(', ')}.`);
     }
     next();
