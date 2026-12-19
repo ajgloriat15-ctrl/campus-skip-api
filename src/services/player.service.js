@@ -40,7 +40,7 @@ async function join(code, nickname, user) {
   } catch (error) {
     // Concurrent double-join race condition caught by UNIQUE(session_id, user_id)
     const constraint = String(constraintOf(error) || '');
-    if (constraint.includes('session_id') && constraint.includes('user_id')) {
+    if (constraint === 'uq_one_seat') {
       const existing = await playerRepository.findSeat(session.session_id, user.user_id);
       return { session, player: existing, created: false };
     }
