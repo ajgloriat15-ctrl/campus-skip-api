@@ -1,5 +1,5 @@
 {
-  "name": "capus-skip-api",
+  "name": "campus-skip-api",
   "version": "1.0.0",
   "description": "A quize/puzzle solo/multiplayer game",
   "main": "src/server.js",

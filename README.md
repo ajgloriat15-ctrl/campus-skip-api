@@ -92,3 +92,16 @@ Base URL: `http://localhost:3001/api/v1`
 | `PATCH` | `/api/v1/sessions/:code` | Host of that game, Admin | Transitions session status (`waiting` -> `playing` -> `ended`) |
 | `POST` | `/api/v1/sessions/:code/players` | Any signed-in account | Joins a waiting game (`201`) or rejoins an existing seat (`200`) |
 | `GET` | `/api/v1/sessions/:code/players` | Anyone | Lists player nicknames and scores in a session |
+
+## Demo accounts
+
+All seeded demo accounts use the password **`DemoPass123`**:
+
+| Role | School ID | Email |
+| :--- | :--- | :--- |
+| `HOST` | `2099-0001` | `host.arena@campus.test` |
+| `HOST` | `2099-0010` | `host2.beta@campus.test` |
+| `PLAYER` | `2099-0002` | `player1.star@campus.test` |
+| `PLAYER` | `2099-0003` | `player2.comet@campus.test` |
+| `ADMIN` | `2099-0099` | `admin.system@campus.test` |
+
