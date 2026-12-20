@@ -123,3 +123,8 @@ npm run test:coverage
 - [SE2 Handoff](docs/se2-handoff.md)
 - [Development Journey](docs/development-journey.md)
 - [Changelog](CHANGELOG.md)
+
+## Live Deployment
+
+Live API: https://campus-skip-ajgloriat.onrender.com/api/v1
+Swagger UI: https://campus-skip-ajgloriat.onrender.com/api/v1/docs/
