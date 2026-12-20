@@ -113,3 +113,13 @@ Run the automated Jest unit and HTTP test suite (automatically builds and seeds 
 npm test
 npm run test:coverage
 ```
+
+## SE1 Portfolio
+
+- [Technical Specification](docs/technical-spec.md)
+- [Data Dictionary](docs/data-dictionary.md)
+- [API Reference](docs/api-reference.md)
+- [User Guide](docs/user-guide.md)
+- [SE2 Handoff](docs/se2-handoff.md)
+- [Development Journey](docs/development-journey.md)
+- [Changelog](CHANGELOG.md)
